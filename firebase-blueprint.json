@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, preferences, favorites, and recent searches.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID" },
+        "displayName": { "type": "string", "description": "User full name" },
+        "email": { "type": "string", "description": "User email from Google Sign-In" },
+        "phone": { "type": "string", "description": "Optional Indian mobile number" },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "HI"], "description": "UI language preference" },
+        "favoriteLotIds": { "type": "array", "description": "Saved favorite parking lot IDs" },
+        "recentSearches": { "type": "array", "description": "Recent destination search terms" },
+        "suspended": { "type": "boolean", "description": "Admin-managed suspension status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Registered vehicle belonging to a driver.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID" },
+        "plateNumber": { "type": "string", "description": "Indian registration number" },
+        "vehicleType": { "type": "string", "enum": ["BIKE", "SCOOTER", "CAR", "SUV", "EV"] },
+        "label": { "type": "string", "description": "Friendly nickname" },
+        "primary": { "type": "boolean", "description": "Whether this is the default vehicle" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "plateNumber", "vehicleType", "label", "primary", "createdAt", "updatedAt"]
+    },
+    "ParkingLot": {
+      "title": "ParkingLot",
+      "description": "Parking facility listing across India with live inventory metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Operator Firebase UID" },
+        "name": { "type": "string" },
+        "city": { "type": "string" },
+        "category": { "type": "string", "enum": ["MALL", "AIRPORT", "RAILWAY", "MARKET", "HOSPITAL", "COMMERCIAL", "PUBLIC"] },
+        "address": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "totalSlots": { "type": "integer" },
+        "availableSlots": { "type": "integer" },
+        "bikePricePerHour": { "type": "integer" },
+        "carPricePerHour": { "type": "integer" },
+        "evChargingAvailable": { "type": "boolean" },
+        "covered": { "type": "boolean" },
+        "cctv": { "type": "boolean" },
+        "valet": { "type": "boolean" },
+        "vehicleTypes": { "type": "array" },
+        "openHours": { "type": "string" },
+        "availabilitySource": { "type": "string", "enum": ["SENSOR_VERIFIED", "OPERATOR_REPORTED", "UNVERIFIED"] },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "SUSPENDED"] },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "imageKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last availability update server timestamp" }
+      },
+      "required": [
+        "ownerId", "name", "city", "category", "address",
+        "latitude", "longitude", "totalSlots", "availableSlots",
+        "bikePricePerHour", "carPricePerHour", "evChargingAvailable",
+        "covered", "cctv", "valet", "vehicleTypes", "openHours",
+        "availabilitySource", "approvalStatus", "rating", "reviewCount",
+        "imageKey", "createdAt", "updatedAt"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Parking reservation with QR entry pass and payment receipt.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "lotId": { "type": "string" },
+        "lotName": { "type": "string" },
+        "lotCity": { "type": "string" },
+        "lotAddress": { "type": "string" },
+        "lotOwnerId": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["BIKE", "SCOOTER", "CAR", "SUV", "EV"] },
+        "slotLabel": { "type": "string" },
+        "bookingDate": { "type": "string" },
+        "arrivalTime": { "type": "string" },
+        "durationHours": { "type": "integer" },
+        "pricePerHour": { "type": "integer" },
+        "gstAmount": { "type": "integer" },
+        "platformFee": { "type": "integer" },
+        "totalAmount": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "CREDIT_CARD", "DEBIT_CARD", "NET_BANKING"] },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PENDING", "REFUNDED"] },
+        "paymentRef": { "type": "string" },
+        "qrCodeData": { "type": "string" },
+        "bookingStatus": { "type": "string", "enum": ["CONFIRMED", "CHECKED_IN", "COMPLETED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "lotId", "lotName", "lotCity", "lotAddress", "lotOwnerId",
+        "vehicleId", "vehiclePlate", "vehicleType", "slotLabel", "bookingDate",
+        "arrivalTime", "durationHours", "pricePerHour", "gstAmount", "platformFee",
+        "totalAmount", "paymentMethod", "paymentStatus", "paymentRef", "qrCodeData",
+        "bookingStatus", "createdAt", "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer rating and review for a parking location.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "lotId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "lotId", "rating", "comment", "createdAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Customer support ticket or complaint.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "lotId": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform configuration such as commission percentage.",
+      "type": "object",
+      "properties": {
+        "commissionPercent": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commissionPercent", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and preferences."
+    },
+    "/users/{userId}/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Saved vehicles owned by the user."
+    },
+    "/parking_lots/{lotId}": {
+      "schema": { "$ref": "#/entities/ParkingLot" },
+      "description": "India-wide parking facilities and live inventory."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Confirmed parking bookings, QR passes, and payment receipts."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer ratings and reviews per parking lot."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Customer support tickets and complaints."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Admin-managed platform settings such as commission rate."
+    }
+  }
+}

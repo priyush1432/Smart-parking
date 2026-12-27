@@ -1,0 +1,6 @@
+{
+  "name": "Parking Spa",
+  "description": "Smart parking discovery, booking, QR entry, operator & admin dashboards, and AI parking assistant for India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

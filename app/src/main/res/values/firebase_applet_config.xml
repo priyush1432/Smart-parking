@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-parkings-d943194c-c5d9-4fef-9632-2e8440740a9a</string>
+    <string name="recaptcha_site_key" translatable="false">6LflaVIuAAAAAJGErmz2whuYEnUPB9vEPQhS_hQO</string>
+</resources>
